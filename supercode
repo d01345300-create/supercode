@@ -490,7 +490,13 @@ def ensure_ollama(base=API_URL):
         print("  Enter — Пропустить")
         ans = input("Ваш выбор [1/2]: ").strip()
         if ans == "1":
-            os.system("curl -fsSL https://ollama.com | sh")
+            if IS_WIN:
+                exe = Path(os.environ.get("TEMP", ".")) / "OllamaSetup.exe"
+                print("[SuperCode] Скачивание OllamaSetup.exe...")
+                urllib.request.urlretrieve("https://ollama.com", exe)
+                os.system(f'"{exe}"')
+            else:
+                os.system("curl -fsSL https://ollama.com | sh")
             if not shutil.which("ollama"):
                 print("\033[91m[SuperCode] Не удалось установить Ollama.\033[0m")
                 return False
@@ -1313,7 +1319,9 @@ class SuperCodeTUI:
                     self.ui_theme = d["ui_theme"]
                 if "ui_animations" in d: self.ui_animations = bool(d["ui_animations"])
                 if isinstance(d.get("auto_tier_cfg"), dict): self.auto_tier_cfg.update(d["auto_tier_cfg"])
-                for k in ("user_nick", "ui_color_mode","ui_animations", "ui_animations", "auto_judge_model", "subagent_model"):
+                for k in ("allow_cmds", "subagent_on"):
+                    if k in d: setattr(self, k, bool(d[k]))
+                for k in ("user_nick", "ui_color_mode", "auto_judge_model", "subagent_model"):
                     if k in d: setattr(self, k, str(d[k]))
                 for k in ("auto_min_b", "auto_simple_max_b", "auto_med_max_b"):
                     if k in d: setattr(self, k, float(d[k]))
@@ -1342,7 +1350,10 @@ class SuperCodeTUI:
                 "smart_learn_alloc", "learn_ctx", "api_keys",
                 "custom_api_url", "ollama_url", "preset", "preset_name",
                 "run_in_quotes", "run_in_thinking", "mode", "sec_idx", "ctx_idx",
-                "stream_mode", "show_sidebar", "max_ctx_tokens", "ui_theme"
+                "stream_mode", "show_sidebar", "max_ctx_tokens", "ui_theme",
+                "user_nick", "ui_color_mode", "ui_animations", "allow_cmds",
+                "subagent_on", "subagent_model", "auto_judge_model",
+                "auto_min_b", "auto_simple_max_b", "auto_med_max_b", "auto_tier_cfg"
             ):
                 if hasattr(self, k):
                     data[k] = getattr(self, k)
