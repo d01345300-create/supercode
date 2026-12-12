@@ -11,6 +11,11 @@ windows
 запсустите supercode.py
 мне лень писать спросите у ии(
 
+что он может
+web ui
+терминал tui
+субагенты ,поиск и многое дургое 
+
 Примеры TUI:
  <img width="1366" height="768" alt="изображение" src="https://github.com/user-attachments/assets/291a7436-8b0b-4b7e-9d6a-643aea3cfde8" />
 <img width="1366" height="768" alt="изображение" src="https://github.com/user-attachments/assets/93b3e41a-4a37-4a8d-ba6d-46bad233ba98" />
